@@ -1,6 +1,6 @@
 # 📊 Validation results
 
-These scores are for the [three-round models](MODELS.md). The [original experiments](../README.md#-results) used a different evaluation protocol and a different GBACHD split.
+These scores are for the [pretrained models](MODELS.md). The [original experiments](../README.md#-results) used a different evaluation protocol and a different GBACHD split.
 
 ## 📑 Final models
 
@@ -20,7 +20,7 @@ Local minus count-mismatch CER was **+0.011** percentage points on MTH and **−
 ## 📏 Evaluation protocol
 
 - **Data.** The [validation splits](DATA.md#-splits-and-overlap) contain 153 MTH pages and 100 GBACHD pages. Test pages played no part in training or model selection.
-- **Training.** Both variants used the same validation-selected starting models and one seed per dataset. We kept the last epoch of every joint training block. Each round used 10 segmentation epochs on MTH and 3 on GBACHD, then 25 recognition epochs. Earlier validation results informed the shorter GBACHD schedule.
+- **Training.** Both variants used the same validation-selected starting models and one seed per dataset. We alternated segmentation and recognition for three rounds and kept the last epoch of each block. Each round used 10 segmentation epochs on MTH and 3 on GBACHD, then 25 recognition epochs. Earlier validation results informed the shorter GBACHD schedule.
 - **Scoring.** [Line F1 and page CER](../src/kesar/evaluation.py) use one-to-one line matches at IoU ≥ 0.5. CER counts edits on matched lines and all characters on missed and extra lines. [Conditional 1−NED](../src/kesar/diagnostics/recognition_metrics.py) groups character predictions by reference line polygons after inference and averages over all eligible lines, including empty predictions.
 - **Uncertainty.** We resampled paired validation pages 10,000 times with seed `20261026`. The intervals describe variation across pages for fixed models.
 

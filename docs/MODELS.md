@@ -4,7 +4,7 @@ KESAR reads upright vertical Chinese text in columns ordered from right to left.
 
 ## 📥 Downloads
 
-Find published weights on [GitHub Releases](https://github.com/WaTerminator/KESAR/releases). The following filenames identify the final pairs from the [three-round experiments](RESULTS.md). Choose the collection closest to your pages. The two [OSR variants](METHOD.md#-oversegmentation-and-recombination) differ in how they refine boxes during training. Both take only an image at inference.
+Find published weights on [GitHub Releases](https://github.com/WaTerminator/KESAR/releases). Choose the collection closest to your pages and compare the [validation results](RESULTS.md). The two [OSR variants](METHOD.md#-oversegmentation-and-recombination) differ in how they refine boxes during training. Both take only an image at inference.
 
 | Dataset | OSR scope | Archive |
 | --- | --- | --- |

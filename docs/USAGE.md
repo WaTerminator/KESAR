@@ -6,7 +6,7 @@ Choose [inference](#-inference-from-a-trained-pair) if you already have weights.
 
 ### 📦 Install for prediction
 
-Use Python 3.11 or 3.12 on Linux. Build a wheel from this checkout for the [three-round models](MODELS.md). Start with an empty `dist/` directory.
+Use Python 3.11 or 3.12 on Linux. Build a wheel from this checkout for the [pretrained models](MODELS.md). Start with an empty `dist/` directory.
 
 ```bash
 python3.12 -m venv .venv
@@ -186,7 +186,7 @@ T5 scores OSR candidates in batches across lines of one page. The recognizer nor
 
 T6 reuses the frozen segmenter's training boxes and grayscale crops **within a round**. Budget about 9 KiB per candidate in temporary storage under the run directory, shared across ranks. Inputs are rebuilt for each new segmenter and after a restart. Every epoch runs the current recognizer and ABM to generate its own labels. Epoch caches and checkpoints are retained separately for each round.
 
-In multi-round runs, `rounds/0001/`, `rounds/0002/`, … contain the two stages, pseudo-labels and caches. The independent replay in `delivery/verification.json` checks the frozen entry (`t3_t4`) and two pairs per round. For example, `round_0002_t5` pairs the second segmenter with the first recognizer. `round_0002_t6` uses both second-round models. A three-round run therefore has seven checks. The export always contains the last round's final pair, even when an earlier pair had lower validation CER.
+In multi-round runs, `rounds/0001/`, `rounds/0002/`, … contain the two stages, pseudo-labels and caches. The independent replay in `delivery/verification.json` checks the frozen entry (`t3_t4`) and two pairs per round. For example, `round_0002_t5` pairs the second segmenter with the first recognizer. `round_0002_t6` uses both second-round models. With `joint_rounds` set to 3, the replay checks seven model pairs. The export always contains the last round's final pair, even when an earlier pair had lower validation CER.
 
 For one completed multi-round run, compare the final pair with the end of round one. The report also measures the change across each block on the same validation pages. Extra rounds add training steps, so this measures progress within a run without isolating the effect of alternating more frequently.
 
@@ -351,11 +351,11 @@ The [GBACHD long-tail variant](../configs/gbachd-longtail.json) uses 70k T3 regi
 
 ### 🔁 Reproduce the joint benchmarks
 
-To reproduce the [three-round validation table](RESULTS.md), use the BF16 configuration and two GPUs. Keep the MTH defaults and apply the GBACHD edit below. Run the count-mismatch and local variants on the same parent for each dataset.
+To reproduce the [validation results](RESULTS.md), use the BF16 configuration and two GPUs. Keep the MTH defaults and apply the GBACHD edit below. Run the count-mismatch and local variants on the same parent for each dataset.
 
 Use a Git checkout with the [CUDA environment](#-gpu-environment-and-budgets) and the prepared task above. For inference only, use the [model bundles](MODELS.md). The joint training command needs a **completed B2 training directory** with the original T3 manifest, T3 and T4 checkpoints and a successful independent evaluation in `delivery/`. The portable weights contain only the inference pair.
 
-Generate the three-round FP32 presets for both datasets, including smoke configurations, and verify them against the checksums in this checkout.
+Generate the FP32 presets for both datasets, including smoke configurations, and verify them against the checksums in this checkout.
 
 ```bash
 configs=runs/joint-configs

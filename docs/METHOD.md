@@ -45,7 +45,7 @@ Each [round](../src/kesar/training/joint_stages.py) starts with a segmenter and 
 1. **Update the segmenter (T5).** Freeze the recognizer. Before each epoch, the current segmenter proposes fresh boxes. B2 keeps eligible SKE proposals. B3 uses the recognizer to score OSR alternatives. Train for one epoch on the refreshed targets.
 2. **Update the recognizer (T6).** Freeze the updated segmenter and extract character crops. Before each epoch, the current recognizer predicts labels and ABM aligns them with the transcripts. Train for one epoch on the refreshed labels.
 
-Both networks carry forward to the next round. The [benchmark runs](RESULTS.md) use three rounds and keep the last epoch of each block. This schedule is a choice of the reimplementation.
+The updated pair starts the next round. The training configuration sets the number of rounds through `joint_rounds`. See the [evaluation protocol](RESULTS.md#-evaluation-protocol) for the schedule used in our experiments.
 
 <details>
 <summary>Implementation details</summary>

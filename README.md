@@ -24,7 +24,9 @@
 2. **[Abductive matching (ABM)](docs/METHOD.md#-abductive-matching)** uses recognized characters as anchors. Here, the matches 山 above and 水 below help identify the character between them as 高.
 3. **[Oversegmentation and recombination (OSR)](docs/METHOD.md#-oversegmentation-and-recombination)** lets the recognizer score alternative boundaries and send revised boxes back to the segmenter.
 
-During [joint optimization](docs/METHOD.md#-joint-optimization), the segmenter and recognizer take turns learning from each other. This PyTorch reimplementation runs [three rounds](docs/USAGE.md#-reproduce-the-joint-benchmarks). The [original code](https://github.com/AbductiveLearning/ABL-HD) is also available.
+In each round of [joint optimization](docs/METHOD.md#-joint-optimization), the segmenter learns from the revised boxes. The recognizer then learns from character crops produced by the updated segmenter.
+
+[PyTorch training guide](docs/USAGE.md#-reproduce-the-joint-benchmarks) · [Original implementation](https://github.com/AbductiveLearning/ABL-HD)
 
 ## 🚀 Quick start
 
@@ -78,9 +80,9 @@ Adding structural knowledge to CRAFT improved line F1 by **3.6 points on MTH** a
 
 KESAR improved 1−NED (one minus normalized edit distance) over RobustScanner by **0.019 on MTH** and **0.153 on GBACHD**. The successful abduction rate during training reached 99.6% and 99.2%, respectively (Table 3 in the paper).
 
-### 🔁 Three-round validation
+### 🔁 Joint optimization
 
-We evaluated this repository's [models](docs/MODELS.md) on separate validation splits. Full-page character error rate (CER) includes errors on matched lines and all characters on missed or extra lines.
+We compared [two OSR variants](docs/MODELS.md) on the MTH and GBACHD validation sets. Full-page character error rate (CER) counts edits on matched lines and every character on missed or extra lines.
 
 | Training | MTH CER ↓ | GBACHD CER ↓ |
 | --- | ---: | ---: |
@@ -88,7 +90,7 @@ We evaluated this repository's [models](docs/MODELS.md) on separate validation s
 | Count-mismatch OSR | 6.75% | 15.73% |
 | LCS-guided local OSR | 6.76% | 15.55% |
 
-After three rounds with local OSR, KESAR made **882 fewer edits on MTH** and **193 fewer on GBACHD** than the starting models. See the [evaluation protocol and paired confidence intervals](docs/RESULTS.md) for the comparison between OSR variants.
+With local OSR, KESAR made **882 fewer edits on MTH** and **193 fewer on GBACHD** than the starting models. See the [evaluation protocol and paired confidence intervals](docs/RESULTS.md) for the comparison between OSR variants.
 
 ## 📖 Citation
 
