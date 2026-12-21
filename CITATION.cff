@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use KESAR, please cite the AAAI 2024 paper."
+type: software
+title: "KESAR"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/WaTerminator/KESAR"
+date-released: "2026-12-20"
+authors:
+  - family-names: Gao
+    given-names: En-Hao
+  - name: KESAR contributors
+preferred-citation:
+  type: article
+  title: "Knowledge-Enhanced Historical Document Segmentation and Recognition"
+  authors:
+    - family-names: Gao
+      given-names: En-Hao
+    - family-names: Huang
+      given-names: Yu-Xuan
+    - family-names: Hu
+      given-names: Wen-Chao
+    - family-names: Zhu
+      given-names: Xin-Hao
+    - family-names: Dai
+      given-names: Wang-Zhou
+  journal: Proceedings of the AAAI Conference on Artificial Intelligence
+  year: 2024
+  volume: 38
+  issue: 8
+  start: 8409
+  end: 8416
+  doi: "10.1609/aaai.v38i8.28683"
+  url: "https://ojs.aaai.org/index.php/AAAI/article/view/28683"

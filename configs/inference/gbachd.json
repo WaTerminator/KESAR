@@ -1,0 +1,17 @@
+{
+  "schema": "segmentation-inference-v1",
+  "task": "gbachd",
+  "decode": {
+    "region_low": 0.5,
+    "region_high": 0.55,
+    "affinity": 0.36,
+    "minimum_component_area": 9,
+    "short_side": 960,
+    "character_size": 96,
+    "recognition_batch": 256,
+    "character_threshold": 0.45,
+    "structure_foreground": 0.6,
+    "structure_background": 0.05,
+    "segmentation_teacher_short_side": 960
+  }
+}

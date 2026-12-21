@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kesar"
+version = "1.0.0"
+description = "Knowledge-enhanced historical document segmentation and recognition"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+dependencies = [
+  "numpy==2.2.6",
+  "Pillow==11.3.0",
+  "scipy==1.15.3",
+  "opencv-python-headless==4.11.0.86",
+  "scikit-image==0.25.2",
+  "shapely==2.1.1",
+  "torch==2.6.0",
+  "torchvision==0.21.0",
+  "segmentation-models-pytorch==0.5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2", "mypy==1.18.2", "ruff==0.17.1"]
+
+[project.urls]
+Repository = "https://github.com/WaTerminator/KESAR"
+Documentation = "https://github.com/WaTerminator/KESAR/tree/main/docs"
+Models = "https://github.com/WaTerminator/KESAR/releases"
+Paper = "https://doi.org/10.1609/aaai.v38i8.28683"
+Issues = "https://github.com/WaTerminator/KESAR/issues"
+
+[project.scripts]
+kesar = "kesar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kesar = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["gpu: requires a CUDA device", "data: requires the local research datasets"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/kesar"]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["./data", "./runs", "./cache", "./local", "./build", "./dist"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

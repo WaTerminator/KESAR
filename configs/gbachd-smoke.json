@@ -1,0 +1,73 @@
+{
+  "task": "gbachd",
+  "seed": 20241020,
+  "page_limits": {
+    "source": 16,
+    "target": 8,
+    "validation": 2
+  },
+  "patch_size": 768,
+  "precision": "bf16",
+  "workers": 0,
+  "pseudo_workers": 8,
+  "initialization": "imagenet",
+  "segmentation": {
+    "epochs": 160,
+    "global_batch": 8,
+    "source_batch": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "schedule": "segmentation_cosine"
+  },
+  "recognition": {
+    "epochs": 25,
+    "global_batch": 128,
+    "source_batch": 0,
+    "learning_rate": 0.002,
+    "weight_decay": 0.01,
+    "schedule": "recognition_warmup_cosine"
+  },
+  "structure": {
+    "epochs": 4,
+    "global_batch": 24,
+    "source_batch": 4,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0003,
+    "schedule": "submitted_ske_warmup3_cosine60",
+    "segmentation_objective": "submitted_v3_bounded_v1",
+    "parameter_averaging": "submitted_parameter_ema_v1"
+  },
+  "abductive_recognition": {
+    "epochs": 2,
+    "global_batch": 128,
+    "source_batch": 0,
+    "learning_rate": 0.002,
+    "weight_decay": 0.01,
+    "schedule": "recognition_warmup_cosine",
+    "parameter_averaging": "submitted_parameter_ema_v1"
+  },
+  "joint_rounds": 3,
+  "joint_segmentation": {
+    "epochs": 2,
+    "global_batch": 24,
+    "source_batch": 4,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0003,
+    "schedule": "segmentation_cosine",
+    "segmentation_objective": "submitted_v3_bounded_v1",
+    "parameter_averaging": "submitted_parameter_ema_v1"
+  },
+  "refreshed_recognition": {
+    "epochs": 2,
+    "global_batch": 128,
+    "source_batch": 0,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "schedule": "recognition_warmup_cosine",
+    "parameter_averaging": "submitted_parameter_ema_v1"
+  },
+  "ske_procedure": "submitted_rectified_quads_v2",
+  "abm_objective": "anchors_then_coverage_v1",
+  "abm_line_assignment": "annotated_lines_v1",
+  "recognition_logit_adjustment": 0.0
+}

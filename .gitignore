@@ -1,0 +1,42 @@
+# Local environments and caches
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# Local data and generated experiment artifacts
+/data
+/artifacts/
+/runs/
+/checkpoints/
+/cache/
+/local/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+/kesar-*-v1/
+/wandb/
+/tensorboard/
+/outputs/
+
+# Packaging outputs
+/build/
+/dist/
+/*.whl
+/kesar-*.tar.gz
+/kesar-*-pages-v1.csv
+/kesar-validation-v1.json
+/SHA256SUMS
+*.egg-info/
+*.log

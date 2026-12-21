@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "scope": "Six visually verified same-page pairs discovered by DCT screening and SIFT registration; not an exhaustive duplicate catalogue.",
+  "pairs": [
+    {
+      "members": [
+        {
+          "page_id": "MTH/QL_10_160.jpg",
+          "image_sha256": "a16b382f0ead4d592f0855e4f7e08da587ba1db8ed466b77333f450097bb8152"
+        },
+        {
+          "page_id": "MTH/06-V010P0160.png",
+          "image_sha256": "129262c912ac342ab1aa024103ed1bd2330ce221e6f8871e28c5d5e3e41cff6f"
+        }
+      ],
+      "evidence": {
+        "visual_review": "Same printed text and page layout; different scaling, margins and encoding.",
+        "registered_correlation": 0.9720182677047948,
+        "registration_inliers": 1164
+      }
+    },
+    {
+      "members": [
+        {
+          "page_id": "MTH/QL_9_48.jpg",
+          "image_sha256": "15a9b2c8a4c609ead9d769db5e35c2d9ce7cb424a0cfeaa1f98f6acc5b6f6a95"
+        },
+        {
+          "page_id": "MTH/06-V009P0048.png",
+          "image_sha256": "9327a04d7b71e459ae8a63b44143c6d7639567b56e2826df99bbeedb64c3e109"
+        }
+      ],
+      "evidence": {
+        "visual_review": "Same printed text and page layout; different scaling, margins and encoding.",
+        "registered_correlation": 0.9716523055943251,
+        "registration_inliers": 922
+      }
+    },
+    {
+      "members": [
+        {
+          "page_id": "MTH/QL_10_145.jpg",
+          "image_sha256": "4682b5395a78cceaa6b11026ade3da2ba84d9d4860341b3be4b549aa4310f261"
+        },
+        {
+          "page_id": "MTH/06-V010P0145.png",
+          "image_sha256": "2632c170a65b19e621d2b9b2b6805e0d91f66939ec3e05e494621fe2046bc612"
+        }
+      ],
+      "evidence": {
+        "visual_review": "Same printed text and page layout; different scaling, margins and encoding.",
+        "registered_correlation": 0.9703899662037051,
+        "registration_inliers": 1170
+      }
+    },
+    {
+      "members": [
+        {
+          "page_id": "MTH/QL_10_17.jpg",
+          "image_sha256": "b8ea8cdbf953701ae4c19cb7898d222f428b6011efa68509137b51f89c646624"
+        },
+        {
+          "page_id": "MTH/06-V010P0017.png",
+          "image_sha256": "2bc436df81c9385090b716b39a2a5056da1c8347d30545be91f3712980a6e0f2"
+        }
+      ],
+      "evidence": {
+        "visual_review": "Same printed text and page layout; different scaling, margins and encoding.",
+        "registered_correlation": 0.9703059678464538,
+        "registration_inliers": 838
+      }
+    },
+    {
+      "members": [
+        {
+          "page_id": "MTH/QL_12_35.jpg",
+          "image_sha256": "c21e4abd2e57e801ae877b71632ad57587c115ab05abaa41110afe2aed6f10b9"
+        },
+        {
+          "page_id": "MTH/06-V012P0035.png",
+          "image_sha256": "db65fc37e33f0b9657d01fc4d378d44f85c89ec20e910d5038c8231c1d3dfdba"
+        }
+      ],
+      "evidence": {
+        "visual_review": "Same printed text and page layout; different scaling, margins and encoding.",
+        "registered_correlation": 0.9691247438440906,
+        "registration_inliers": 1015
+      }
+    },
+    {
+      "members": [
+        {
+          "page_id": "MTH/QL_5_17.jpg",
+          "image_sha256": "10c9a48c71bc63c7640f6db542290f4f0b849e89f67ad55de92c66362e778937"
+        },
+        {
+          "page_id": "MTH/06-V005P0017.png",
+          "image_sha256": "b2068bbdb6039d972f28de2d1a0b99ae339e5b625ce03cb5c09812e90fb8efda"
+        }
+      ],
+      "evidence": {
+        "visual_review": "Same printed text and page layout; different scaling, margins and encoding.",
+        "registered_correlation": 0.9610571780247886,
+        "registration_inliers": 928
+      }
+    }
+  ]
+}
